@@ -25,4 +25,7 @@ urlpatterns = [
     path('create/',views.create_view),
     re_path('delete/(?P<id>\d+)/$',views.delete_view),
     re_path('update/(?P<id>\d+)/$',views.update_view),
+    path('api/employees/', views.employee_api),
+    path('api/employees/<int:id>/', views.employee_detail_api),
+
 ]
