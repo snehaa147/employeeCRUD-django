@@ -1,0 +1,31 @@
+{%extends 'demoapp/base.html'%}
+
+{%block body_block%}
+<h1>Employee Information</h1>
+{%if emp%}
+
+<table border="1">
+  <thead>
+    <th>Employee Id</th>
+    <th>Employee Number</th>
+    <th>Employee Name</th>
+    <th>Employee Salary</th>
+    <th>Employee Address</th>
+  </thead>
+  {%for e in emp%}
+  <tr>
+    <td>{{e.id}}</td>
+    <td>{{e.eno}}</td>
+    <td>{{e.ename}}</td>
+    <td>{{e.esal}}</td>
+    <td>{{e.eaddress}}</td>
+    <td><a href="/update/{{e.id}}" class="btn btn-primary">update</a></td>
+    <td><a href="/delete/{{e.id}}" class="btn btn-danger">delete</a></td>
+  </tr>
+  {%endfor%}
+</table>
+{%else%}
+<h3>no records found</h3>
+{%endif%}
+<a href="/create" class="btn btn-info btn lg">insert new employee</a>
+{%endblock%}
